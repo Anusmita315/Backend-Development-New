@@ -1,0 +1,15 @@
+{
+  "name": "lecture-15-mongoose-models",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mongoose Student and Blog/Post/Comment schema validation exercise",
+  "scripts": {
+    "test": "node validate_schemas.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "mongoose": "9.13.1"
+  }
+}
