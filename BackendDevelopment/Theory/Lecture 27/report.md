@@ -51,9 +51,6 @@ The middleware logs the measured duration with the response status.
 
 The project has no implemented automated test methods. No check or test execution evidence was found; a passing result is not claimed.
 
-## Screenshots / Evidence
-
-No screenshots were found. Recommended evidence: terminal log lines showing a request method/path and the response status/duration, plus one JSON response.
 
 ## Key Learning Outcomes
 
