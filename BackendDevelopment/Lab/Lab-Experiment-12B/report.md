@@ -1,156 +1,43 @@
-# Lab Experiment 12B – Cookies and Sessions
+# Lab Experiment 12B: Cookies and Session Management
 
-**Name:** Anusmita Jha
-
-**SAP ID:** 590015944
-
-**Course:** B.Tech CSE
-
-**Subject:** Backend Development
-
-## 1. Experiment Title
-
-Cookies and Session Management using Express.js
+## 1. Aim
+Demonstrate cookies and server-side session state with Express.
 
 ## 2. Objective
+Set/read/delete cookies, count visits in a session, and show a basic login/logout state flow.
 
-The objective of this experiment is to understand cookies and sessions in Express.js and learn how to store, retrieve, and delete cookies and how to create, maintain, and destroy user sessions.
+## 3. Problem Statement
+Maintain and retrieve state across HTTP requests and demonstrate how it is created and cleared.
 
-## 3. Introduction
+## 4. Theory / Concepts
+Cookies are returned by clients with requests. `cookie-parser` exposes cookie values. `express-session` maintains server-side data associated with a session identifier; destroying a session clears that state.
 
-In this experiment, I worked with Express.js to understand cookie handling and session management.
+## 5. Technologies and Tools Used
+Node.js, Express.js, `cookie-parser`, `express-session`, JavaScript, HTML forms, HTTP cookies. Dependencies are declared in package files.
 
-The experiment demonstrates how cookies can be created, retrieved, and deleted using `cookie-parser`. It also demonstrates how sessions can be created, used to store information, and destroyed using `express-session`.
+## 6. System / Project Structure
+`server.js` is the login demo; `cookie-example.js` and `session-example.js` are standalone apps. `screenshots/` contains existing images; `index.html` and package files also exist.
 
-A login and logout system was also implemented using sessions and cookies.
+## 7. Implementation
+Cookie routes set/get/clear `username`. Session routes increment `req.session.views` and destroy the session. The main app displays a login form, stores username on POST, sets a sample theme cookie, welcomes logged-in users, then destroys the session on logout.
 
-## 4. Tasks Performed
+## 8. Important Code Explanation
+URL-encoded middleware parses login form values. The main app configures `express-session`; logout destroys session data and clears `connect.sid`.
 
-### Task 1 – Cookie Handling
+## 9. Execution / Testing
+Run `npm install` and `npm start`; run standalone examples separately with Node. No automated suite or fresh execution was performed in this documentation task. Screenshots are not test logs.
 
-In this task, I created a simple Express.js application to demonstrate cookie handling.
+## 10. Output / Results
+The source produces cookie messages, visit counts, login/welcome output, and logout redirect.
 
-The following routes were implemented:
+## 11. Observations
+All examples use port 3000. The main app uses a hard-coded secret and in-memory session store and does not verify credentials.
 
-- `/set-cookie` – creates a cookie named `username`.
-- `/get-cookie` – retrieves the stored username cookie.
-- `/delete-cookie` – deletes the username cookie.
+## 12. Challenges and Solutions
+No code changes or verified debugging outcomes are claimed.
 
-The application uses `cookie-parser` to read cookies from incoming requests.
+## 13. Learning Outcomes
+The lab illustrates cookie/session lifecycle and state across requests.
 
-### Task 2 – Session Handling
-
-In this task, I created an Express.js application to demonstrate session management.
-
-The session stores the number of times a user visits the page.
-
-The following routes were implemented:
-
-- `/` – creates and updates the session visit count.
-- `/destroy` – destroys the current session.
-
-The application uses `express-session` for session management.
-
-### Task 3 – Login, Session and Cookie Management
-
-In this task, I created a simple login and logout application using Express.js.
-
-The application provides:
-
-- A login form for entering a username.
-- A login route that stores the username in the session.
-- A sample `theme` cookie created after login.
-- A welcome message for logged-in users.
-- A logout route that destroys the session.
-
-The following routes were implemented:
-
-- `/` – displays the login form or welcome message.
-- `/login` – processes the login request and creates the session and cookie.
-- `/logout` – destroys the session and redirects the user to the login page.
-
-## 5. Technologies Used
-
-- Node.js
-- Express.js
-- JavaScript
-- cookie-parser
-- express-session
-- HTML
-- HTTP Cookies
-- Sessions
-
-## 6. Concepts Learned
-
-Through this experiment, I learned:
-
-- How to create cookies using Express.js.
-- How to retrieve cookies using `cookie-parser`.
-- How to delete cookies.
-- How to create sessions using `express-session`.
-- How to store information inside a session.
-- How to maintain session data between requests.
-- How to destroy a session.
-- How to use sessions for login functionality.
-- How to use cookies along with sessions.
-- How to implement a basic login and logout system.
-
-## 7. What I Learned
-
-This experiment helped me understand how cookies and sessions are used in backend applications.
-
-I learned that cookies can store small pieces of information on the client side and can be created, retrieved, and deleted using Express.js and `cookie-parser`.
-
-I also learned how sessions can be used to maintain user-specific information between multiple requests. The login and logout application helped me understand how sessions can be used to maintain a user's logged-in state.
-
-## 8. Screenshots
-
-### Task 1 – Cookie Handling
-
-#### Set Cookie
-
-[![Cookie Set](screenshots/cookie-set.png)](screenshots/cookie-set.png)
-
-#### Get Cookie
-
-[![Cookie Get](screenshots/cookie-get.png)](screenshots/cookie-get.png)
-
-#### Delete Cookie
-
-[![Cookie Delete](screenshots/cookie-delete.png)](screenshots/cookie-delete.png)
-
-### Task 2 – Session Handling
-
-#### First Visit
-
-[![Session First Visit](screenshots/session-first.png)](screenshots/session-first.png)
-
-#### Session Visit Count
-
-[![Session Visit Count](screenshots/session-visit.png)](screenshots/session-visit.png)
-
-#### Destroy Session
-
-[![Session Destroy](screenshots/session-destroy.png)](screenshots/session-destroy.png)
-
-### Task 3 – Login, Session and Cookie Management
-
-#### Login Page
-
-[![Login Page](screenshots/login.png)](screenshots/login.png)
-
-#### Logged In
-
-[![Logged In](screenshots/logged-in.png)](screenshots/logged-in.png)
-
-#### Logout
-
-[![Logout](screenshots/logout.png)](screenshots/logout.png)
-
-## 9. Conclusion
-
-This experiment provided practical experience with cookies and sessions using Express.js.
-
-I learned how to create, retrieve, and delete cookies, as well as how to create, maintain, and destroy sessions. I also learned how sessions and cookies can be used together to implement a basic login and logout system.
-
-Overall, the experiment helped me understand how Express.js can manage user-specific information and maintain state between client and server requests.
+## 14. Conclusion
+These examples demonstrate state management basics, not production authentication.

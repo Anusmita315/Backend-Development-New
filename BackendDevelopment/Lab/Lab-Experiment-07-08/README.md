@@ -1,50 +1,18 @@
 # Experiment 07 & 08: ES6, DOM Manipulation, and Event Handling
 
-## 1. Objective
+## Objective and problem
+Create an interactive browser to-do list that can add non-empty tasks, toggle completion, and delete tasks.
 
-To understand and apply ES6 (ECMAScript 2015) features in JavaScript, learn DOM manipulation, and implement event handling to build interactive web pages.
+## Concepts and tools
+Modern JavaScript classes, arrow functions, destructuring, spread syntax, DOM rendering, click/keyboard events, event delegation, HTML, and embedded CSS. No server or external package is present.
 
-## 2. Prerequisites
+## Files
+- `index.html` — controls, styles, and `app.js` reference.
+- `app.js` — in-memory state, rendering, and event handlers.
+- `report.md` — experiment report.
 
-- Basic knowledge of HTML and CSS
-- Familiarity with JavaScript variables, functions, loops, and conditionals
-- VS Code or another text editor
-- A modern web browser
+## Setup, run, and testing
+Open `index.html` in a modern browser. Add a task with the button or Enter, click its text to toggle it, or click Delete. No automated tests are present and no browser execution was performed for this documentation update.
 
-## 3. Experiment Sections
-
-### Part A: ES6 Features
-- `let` and `const`
-- Arrow functions
-- Template literals
-- Destructuring
-- Spread and rest operators
-- Default parameters
-- Classes and inheritance
-- Modules
-- Promises and async/await
-- Enhanced object literals
-
-### Part B: DOM Manipulation
-- Selecting HTML elements
-- Modifying content and attributes
-- Modifying CSS styles
-- Creating and removing elements
-- Traversing the DOM
-
-### Part C: Event Handling
-- Event listeners
-- Common event types
-- Event objects
-- Keyboard and form events
-- Event bubbling and capturing
-- `stopPropagation()` and `preventDefault()`
-- Event delegation
-
-## 4. Practical Exercise: Interactive To-Do List
-
-Build a To-Do List application that allows users to add, complete, and delete tasks using JavaScript, DOM manipulation, and event listeners.
-
-## 5. Learning Outcome
-
-After completing this experiment, students should be able to use modern JavaScript features, dynamically modify web pages, and respond to user interactions.
+## Expected result and observations
+Tasks render in a list; completed items receive line-through styling. Blank input is ignored. Tasks are not persisted across reloads. The existing topic README lists broader concepts than this app implements; promises/modules are not demonstrated in the inspected files.

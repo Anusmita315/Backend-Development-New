@@ -1,202 +1,43 @@
-# Lab Experiment 12A – Backend Development
+# Lab Experiment 12A: Express.js Backend Tasks
 
-**Name:** Anusmita Jha  
-**SAP ID:** 590015944  
-**Course:** B.Tech CSE  
-**Subject:** Backend Development  
-
-## 1. Experiment Title
-
-Backend Development using Express.js and EJS
+## 1. Aim
+Practice backend routing and request/response patterns with Express.js.
 
 ## 2. Objective
+Implement five examples: basic routes, calculator API, student API, EJS timetable, and form handling.
 
-The objective of this experiment is to understand the basics of backend development using Node.js, Express.js, APIs, query parameters, JSON data, EJS templating, and form handling.
+## 3. Problem Statement
+Show how a server accepts requests and returns text, HTML, JSON, or rendered views while reading query, route, JSON, and form data.
 
-## 3. Introduction
+## 4. Theory / Concepts
+Express maps method/path pairs to handlers. Query parameters carry operands; route parameters identify records. JSON and URL-encoded middleware parse request bodies. EJS renders server data. HTTP status codes communicate outcomes.
 
-In this experiment, I worked with Express.js to create different backend applications and routes. I learned how a server receives requests and sends appropriate responses.
+## 5. Technologies and Tools Used
+Node.js, Express.js, JavaScript, EJS, HTML, and JSON. No package manifest is present, so versions are not pinned.
 
-The experiment contains five tasks covering basic Express routes, a calculator API, student management, EJS-based timetable rendering, and form handling.
+## 6. System / Project Structure
+Five independent task folders each contain `server.js`. Tasks 4 and 5 also have `views/`. The parent includes `index.html`, screenshots, and an existing overall report.
 
-## 4. Tasks Performed
+## 7. Implementation
+Task 1 returns text, HTML, and JSON. Task 2 performs six arithmetic operations from query values and checks division by zero. Task 3 lists, gets, and adds in-memory students. Task 4 renders a timetable using EJS. Task 5 displays and processes a student registration form.
 
-### Task 1 – Basic Server
+## 8. Important Code Explanation
+Task 2 converts query values using `Number`. Task 3 uses `express.json()`, returns 404 for missing IDs, and 201 after adding. Task 5 uses `express.urlencoded` for posted form data. Each task listens on port 3000.
 
-In this task, I created a basic Express.js server with different routes.
+## 9. Execution / Testing
+Install Express in the task folder and EJS for Tasks 4/5; run `node server.js` and request the routes. No execution occurred in this documentation update. Existing screenshots are not automated test evidence.
 
-The following routes were implemented:
+## 10. Output / Results
+Source defines text/HTML/JSON endpoints, calculator results, student JSON, timetable page, and form result. Records/form submissions are not persisted.
 
-- `/name` – returns the name as plain text.
-- `/roll` – returns the roll number as an HTML heading.
-- `/branch` – returns the branch information as JSON.
+## 11. Observations
+These are independent servers and cannot run together on the same port. The missing manifest means dependencies are not reproducibly pinned.
 
-This helped me understand how Express routes can return different types of responses.
+## 12. Challenges and Solutions
+No code fix or verified debugging outcome is claimed.
 
-### Task 2 – Calculator API
+## 13. Learning Outcomes
+The tasks demonstrate routing, parsing inputs, API responses, status codes, templating, and form handling.
 
-In this task, I created a calculator API using Express.js and query parameters.
-
-The API supports:
-
-- Addition
-- Subtraction
-- Multiplication
-- Division
-- Modulus
-- Power
-
-The values of `a` and `b` are received through query parameters.
-
-For example:
-
-`/add?a=10&b=5`
-
-The division route also checks whether the second number is zero and returns an error message when division by zero is attempted.
-
-### Task 3 – Student Management
-
-In this task, I created a simple Student Management API.
-
-A student contains:
-
-- ID
-- Name
-- Branch
-
-The following routes were implemented:
-
-- `GET /students` – returns all students.
-- `GET /students/:id` – returns a particular student using its ID.
-- `POST /students/add` – adds a new student.
-
-The application uses `express.json()` to process JSON request bodies.
-
-A 404 response is returned when the requested student does not exist, while a 201 response is returned when a new student is successfully added.
-
-### Task 4 – EJS Timetable
-
-In this task, I used EJS as the view engine with Express.js.
-
-A timetable was created containing:
-
-- Day
-- Time
-- Subject
-- Faculty
-
-The `/timetable` route renders the `timetable.ejs` file and passes the timetable data to the view.
-
-The EJS template uses a loop to display each timetable entry dynamically.
-
-### Task 5 – Form Handling
-
-In this task, I created a student registration form using EJS and Express.js.
-
-The form collects:
-
-- Name
-- Email
-- Course
-- Semester
-
-The form sends data using the POST method to `/register`.
-
-The application uses `express.urlencoded({ extended: true })` to read the submitted form data.
-
-After submission, the entered student details are displayed on a result page using the `result.ejs` template.
-
-## 5. Technologies Used
-
-- Node.js
-- Express.js
-- JavaScript
-- EJS
-- HTML
-- JSON
-- REST API concepts
-
-## 6. Concepts Learned
-
-Through this experiment, I learned:
-
-- How to create an Express.js server.
-- How to define GET and POST routes.
-- How to send plain text, HTML, and JSON responses.
-- How to use query parameters.
-- How to use route parameters.
-- How to process JSON request bodies.
-- How to create a simple REST API.
-- How to handle different HTTP response statuses.
-- How to use EJS as a template engine.
-- How to pass data from an Express server to an EJS template.
-- How to handle HTML form submissions.
-- How to process URL-encoded form data.
-
-## 7. What I Learned
-
-This experiment helped me understand how backend applications work using Express.js. I learned how different routes can perform different tasks and how data can be received from clients using query parameters, route parameters, JSON requests, and HTML forms.
-
-I also learned how EJS can be used to generate dynamic HTML pages from server-side data. The Student Management and Calculator API tasks helped me understand the basic structure of APIs, while the timetable and registration tasks helped me understand server-side rendering and form handling.
-
-## 8. Screenshots
-
-### Task 1 – Basic Server
-
-#### Name Route
-
-[![Task 1 - Name](Task-1-Basic-Server/task1-name.png)](Task-1-Basic-Server/task1-name.png)
-
-#### Roll Number Route
-
-[![Task 1 - Roll Number](Task-1-Basic-Server/task1-roll.png)](Task-1-Basic-Server/task1-roll.png)
-
-#### Branch Route
-
-[![Task 1 - Branch](Task-1-Basic-Server/task1-branch.png)](Task-1-Basic-Server/task1-branch.png)
-
-### Task 2 – Calculator API
-
-#### Addition
-
-[![Task 2 - Addition](Task-2-Calculator-API/task2-addition.png)](Task-2-Calculator-API/task2-addition.png)
-
-#### Multiplication
-
-[![Task 2 - Multiplication](Task-2-Calculator-API/task2-multiplication.png)](Task-2-Calculator-API/task2-multiplication.png)
-
-### Task 3 – Student Management
-
-#### All Students
-
-[![Task 3 - All Students](Task-3-Student-Management/task3-all-students.png)](Task-3-Student-Management/task3-all-students.png)
-
-#### Single Student
-
-[![Task 3 - Single Student](Task-3-Student-Management/task3-single-student.png)](Task-3-Student-Management/task3-single-student.png)
-
-#### Add Student
-
-[![Task 3 - Add Student](Task-3-Student-Management/task3-add-student.png)](Task-3-Student-Management/task3-add-student.png)
-
-### Task 4 – EJS Timetable
-
-[![Task 4 - EJS Timetable](Task-4-EJS-Timetable/task4-timetable.png)](Task-4-EJS-Timetable/task4-timetable.png)
-
-### Task 5 – Form Handling
-
-#### Registration Form
-
-[![Task 5 - Registration Form](Task-5-Form-Handling/task5-form.png)](Task-5-Form-Handling/task5-form.png)
-
-#### Registration Result
-
-[![Task 5 - Registration Result](Task-5-Form-Handling/task5-result.png)](Task-5-Form-Handling/task5-result.png)
-
-
-
-## 9. Conclusion
-
-This experiment provided practical experience with backend development using Express.js. I learned how to create servers, define routes, build APIs, work with JSON data and query parameters, render dynamic pages using EJS, and process form submissions.
-
-Overall, the experiment helped me understand the basic workflow of an Express.js backend and how it communicates with the client through different types of requests and responses.
+## 14. Conclusion
+The five examples introduce Express request/response workflows with in-memory data and manual dependency setup.
