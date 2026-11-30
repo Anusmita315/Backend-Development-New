@@ -63,9 +63,6 @@ The examples are separate applications; these routes do not belong to one combin
 
 The folder contains exercise code and a DevTools screenshot, but no automated test suite or execution log was found. The code uses in-memory example data; persistence is not implemented.
 
-## Screenshots / Evidence
-
-Existing evidence includes Task-8-DevTools/Devtools.png. Other task evidence can be captured by running the individual Express or Flask examples and requesting their routes.
 
 ## Key Learning Outcomes
 

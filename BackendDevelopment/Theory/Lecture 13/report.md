@@ -39,9 +39,7 @@ WHERE id = 2;
 
 The folder contains SQL and MongoDB scripts, but no database execution log, automated test suite, or screenshots were found. The scripts have not been verified against a live database as part of this report.
 
-## Screenshots / Evidence
 
-No screenshots were found. Recommended evidence: PostgreSQL query output for the student filters and MongoDB output for the branch query.
 
 ## Key Learning Outcomes
 

@@ -50,9 +50,7 @@ def index(request):
 
 The project includes a placeholder tests.py but no test methods. No check or test execution log was found, so no passing result is claimed.
 
-## Screenshots / Evidence
 
-No screenshots were found. Recommended evidence: the root JSON response and Django system check output after running the project.
 
 ## Key Learning Outcomes
 

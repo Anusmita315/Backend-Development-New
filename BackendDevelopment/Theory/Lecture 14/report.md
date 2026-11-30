@@ -43,9 +43,7 @@ CREATE TABLE Order_Details (
 
 These are schema documents and SQL scripts. No database execution log, automated tests, or screenshots were found, so successful execution is not claimed.
 
-## Screenshots / Evidence
 
-No screenshot files were found. Recommended evidence: a rendered ER diagram and database output showing the normalized tables and sample rows.
 
 ## Key Learning Outcomes
 

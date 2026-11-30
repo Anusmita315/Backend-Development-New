@@ -178,10 +178,8 @@ These inspection and cleanup commands were not successful or run against contain
 - [ ] API tests repeated against the Docker-published ports.
 - [ ] Screenshots captured.
 
-## 13. Screenshots and Evidence
 
-No screenshots were created or found in the project. For the academic submission, capture Docker version/daemon status, each successful image build, docker images, docker ps showing both containers, both /health and /students responses, Docker logs, and FastAPI /docs. The local API test output can also be captured, but it should be labeled as host-process testing rather than container testing.
 
-## 14. Result
+## 13. Result
 
 The FastAPI and Express implementations are complete and their API contracts passed eight local HTTP tests. The Dockerfiles, ignore files, and build/run instructions are present. Docker image creation and simultaneous container execution remain unverified because Docker Desktop cannot start and the Docker daemon socket is missing.

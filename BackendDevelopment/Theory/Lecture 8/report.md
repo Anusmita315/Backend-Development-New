@@ -59,9 +59,7 @@ These routes return HTML pages rather than a JSON API.
 
 No automated tests, screenshots, or execution logs were found. The examples can be started independently using their application entry points and package files.
 
-## Screenshots / Evidence
 
-No screenshots were found in this lecture folder. Recommended evidence: one rendered page from the EJS app, one from the Jinja2 app, and one page showing a served static asset.
 
 ## Key Learning Outcomes
 
