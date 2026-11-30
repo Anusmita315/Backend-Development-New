@@ -50,8 +50,7 @@ students/tests.py contains three tests: a mocked successful service response, a 
 
 ## Screenshots / Evidence
 
-The folder includes Browser API response.png. Recommended additional evidence: the mocked test run showing all three tests pass.
-
+The folder includes Browser API response.png. 
 ## Key Learning Outcomes
 
 - Make HTTP requests with Requests and an explicit timeout.
