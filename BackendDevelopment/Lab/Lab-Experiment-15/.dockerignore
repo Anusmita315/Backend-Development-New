@@ -1,0 +1,10 @@
+.git
+.gitignore
+.DS_Store
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+docker-data/*
+!docker-data/.gitkeep

@@ -1,26 +1,87 @@
-# Lab Experiment 15: Django To-Do Application
+# Django To-Do Application in Docker
 
-## Objective and problem
-Build a server-rendered task manager that lists tasks and supports add, toggle, and delete operations.
+A containerized version of the existing Lab Experiment 15 Django To-Do application. SQLite is configured to write to `docker-data/` on the host through a mount at `/app/data`; reusing that same mount is the persistence mechanism for container replacement.
 
-## Concepts and tools
-Python, Django, SQLite, ORM, model/migration, function views, URLs, templates, static CSS, CSRF token. The folder has a local ignored `venv/` but no portable requirements file.
+## Application and technologies
 
-## Structure
-- `manage.py` — Django command entry point.
-- `todo/models.py`, `views.py`, `urls.py` — model and task handlers/routes.
-- `todo/migrations/0001_initial.py` — initial schema migration.
-- `todo/templates/todo/` — base, navigation partial, list and add templates.
-- `todo/static/todo/style.css` — styles.
-- `todo_project/settings.py`, `urls.py` — project configuration.
-- `db.sqlite3` — local database, ignored by `.gitignore`.
-- `todo/tests.py` — placeholder; currently defines no tests.
+- Python 3.12 and Django 4.2.30
+- Django templates and ORM
+- SQLite database
+- Docker image: `todo-app:v1`
+- Docker container: `todo-app`
 
-## Setup and run
-From this folder activate the included environment if available, then run `python manage.py migrate` and `python manage.py runserver`. SQLite requires no separate service. If the local environment is unavailable, install a compatible Django version; no requirements file is included.
+The existing application supports creating tasks, viewing the task list, updating completion state with **Toggle**, and deleting tasks. The storage backend is SQLite.
 
-## Features and testing
-The root route lists tasks newest first. The add form posts a title; task links toggle completion/delete. The empty state says “No tasks yet.” In this documentation task, `venv/bin/python manage.py check` passed. `venv/bin/python manage.py test todo` exited successfully but found 0 tests; there is no functional automated coverage.
+## Local setup
 
-## Result
-CRUD-style handlers are present. Actual test coverage for task behavior remains to be implemented.
+From this directory:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver 127.0.0.1:8000
+```
+
+Open <http://127.0.0.1:8000/>. A local run uses `db.sqlite3` in the project directory unless `TODO_DB_PATH` is set.
+
+## Build the Docker image
+
+From this directory:
+
+```bash
+docker build -t todo-app:v1 .
+docker images todo-app
+```
+
+## Run the container
+
+```bash
+docker run -d \
+  --name todo-app \
+  -p 8080:8000 \
+  -v "$(pwd)/docker-data:/app/data" \
+  todo-app:v1
+```
+
+Open <http://127.0.0.1:8080/>. The app listens on `0.0.0.0:8000` inside the container; port 8080 on the host maps to container port 8000.
+
+## Volume mapping and persistence
+
+The host directory `docker-data/` is mounted at `/app/data` in the container. Django uses `/app/data/db.sqlite3` for its SQLite database in Docker. The container startup command runs migrations against that database before starting the web server. The stop/remove/recreate check below is required to verify persistence in the target Docker environment.
+
+To verify persistence manually:
+
+1. Create a task in the web interface and note its title.
+2. Check that the database file exists on the host with `ls -l docker-data/db.sqlite3`.
+3. Stop and remove the container:
+
+   ```bash
+   docker stop todo-app
+   docker rm todo-app
+   ```
+
+4. Recreate it with the same image and volume mapping:
+
+   ```bash
+   docker run -d \
+     --name todo-app \
+     -p 8080:8000 \
+     -v "$(pwd)/docker-data:/app/data" \
+     todo-app:v1
+   ```
+
+5. Reload <http://127.0.0.1:8080/> and confirm the task remains.
+
+## Useful Docker commands
+
+```bash
+docker ps
+docker logs todo-app
+docker exec todo-app ls -la /app/data
+docker stop todo-app
+docker rm todo-app
+```
+
+The `docker-data/` database is runtime data and is excluded from Git and the Docker build context. The checked-in `.gitkeep` preserves the empty directory in the repository.
